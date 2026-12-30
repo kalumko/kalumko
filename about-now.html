@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Now — Kalum Ko</title>
+<meta name="description" content="Kalum Ko is a Brooklyn-based photographer and director working in a documentary style.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="About Now — Kalum Ko">
+<meta property="og:description" content="Kalum Ko is a Brooklyn-based photographer and director working in a documentary style.">
+<meta property="og:url" content="https://kalumko.ca/about-now">
+<meta property="og:image" content="https://kalumko.ca/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#bf1e1e;--ink:rgba(0,0,0,.75);--soft:rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font:400 12.6px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}
+.name,.block h3,.side h1{font-family:"Schibsted Grotesk",Inter,sans-serif}
+button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+</style>
+</head>
+<body>
+<style>
+aside{position:fixed;inset:0 auto 0 0;width:215px;padding:30px 18px 24px 28px;display:flex;flex-direction:column;overflow-y:auto}
+.name{font-size:22px;font-weight:700;color:var(--red);letter-spacing:-.02em;line-height:1.2}
+.role{color:var(--soft);font-weight:500;line-height:1.7;max-width:110px}
+nav{margin-top:30px;font-size:14.5px;font-weight:700;letter-spacing:.02em}
+nav>a,nav>button{display:flex;justify-content:space-between;width:123px;padding:5px 0;font-weight:700;text-align:left}
+nav .on{color:var(--red)}
+nav button i{font-style:normal;font-size:9px;align-self:center;transition:transform .2s}
+nav button[aria-expanded=true] i{transform:rotate(90deg)}
+.sub{display:none;font-size:12.6px;font-weight:400;color:var(--soft);line-height:1.75;letter-spacing:0;padding:4px 0 12px}
+.sub.open{display:block}.sub b{display:block}.sub a{display:block}.sub b:not(:first-child){margin-top:14px}
+.foot{margin-top:auto;padding-top:24px;color:var(--soft)}
+.foot p{margin-bottom:14px}.foot strong{display:block}
+.links{display:flex;gap:12px}
+main{margin-left:237px;padding:29px 32px 60px 0}
+.row{display:flex;gap:12px}
+.ph{position:relative;background:#eee;min-width:0;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.block{display:block;margin-bottom:39px;container-type:inline-size}.block .row .ph{height:calc((100cqw - 12px) / 3.56)}
+.block h3{font-size:12.6px;color:var(--red);margin-top:15px;line-height:1.2}
+.block p{color:var(--soft);line-height:1.2;margin-top:2px}
+.project{display:grid;grid-template-columns:200px 1fr;gap:20px;align-content:start}
+.side h1{margin-top:0}
+.side h1{font-size:19px;color:var(--red);line-height:1.2}
+.side h2{font-size:12.6px;margin:2px 0 14px}
+.side .more{margin-top:20px;color:var(--soft)}.side .more b{display:block}.side .more a:hover{color:var(--red);text-decoration:underline}
+.back{display:inline-block;margin-top:28px;color:var(--red);font-weight:500}
+.shots{display:flex;flex-direction:column;gap:12px}
+.video{aspect-ratio:16/9;background:#111;color:#fff;display:grid;place-items:center;position:relative}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;margin:24px auto}
+.credits dt{text-align:right;color:var(--soft)}
+.info{display:grid;grid-template-columns:1.1fr 1fr .65fr;gap:44px}
+.info .text p{margin-bottom:14px;text-align:justify;line-height:1.55}
+.info h4{font-size:12.6px;margin:0 0 12px}.info section{margin-bottom:34px;color:var(--soft);line-height:1.75}
+#peek{position:fixed;left:225px;width:420px;z-index:10;background:#fff;padding:12px;box-shadow:0 6px 30px rgba(0,0,0,.18);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#peek.on{opacity:1;visibility:visible}
+#peek .row{gap:6px}
+.filters{display:flex;gap:20px;position:sticky;top:0;z-index:3;background:#fff;margin:-14px 0 8px;padding:14px 0 10px;font-weight:700}
+.filters button{font-weight:700;padding:4px 0}
+.filters [aria-pressed=true],.filters button:hover{color:var(--red)}
+.filters [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.fold{margin-bottom:34px;color:var(--soft);line-height:1.75}
+.fold summary{list-style:none;pointer-events:none;font-weight:700;color:var(--ink);margin-bottom:12px}
+.fold summary::-webkit-details-marker{display:none}
+.text h4{margin-top:24px}body:has(.info) .foot .links,body:has(.info) .foot .links+p{display:none}
+.text a:hover,.fold a:hover{color:var(--red);text-decoration:underline}.text a.hi{color:var(--red)}
+.morework{margin:60px 0 0;border-top:1px solid #ddd;padding-top:22px}.morework h4{font:700 19px/1.2 "Schibsted Grotesk",Inter,sans-serif;margin-bottom:18px}
+@media(prefers-reduced-motion:no-preference){.in{animation:forward .4s ease-out}}
+@keyframes forward{from{opacity:0;transform:translateY(16px)}}
+#mbar{display:none}
+#drop{display:none}
+@media(min-width:761px){
+ body{display:flex;flex-direction:column;min-height:100vh}
+ main{margin:0;padding:80px 32px 60px 28px;flex:1 0 auto}
+ aside{order:2;position:static;width:auto;display:block;overflow:visible;padding:0 32px 28px 28px}
+ aside>div:first-child,aside nav{display:none}
+ .foot{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 32px;border-top:1px solid #ddd;padding-top:18px}.foot p{margin:0!important}.foot .links{margin-left:auto}
+ #mbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:20;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #ddd;padding:0 32px 0 28px;height:54px}
+ #mbar>div:first-child{display:flex;align-items:baseline;gap:12px}
+ #mbar .name{font-size:21px}#mbar .role{max-width:none}
+ #mbar .mnav{display:flex;gap:30px;font-size:14.5px;font-weight:700;align-self:stretch}#mbar .mnav a{display:flex;align-items:center}
+ #mbar .mnav a:hover,#mbar .mnav a.on{color:var(--red)}
+ #drop.open{display:flex;justify-content:safe center;gap:40px;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid #ddd;box-shadow:0 14px 30px rgba(0,0,0,.12);padding:18px 32px 24px 28px;max-height:calc(100vh - 54px);overflow:auto}
+ #drop h4{font-size:12.6px;color:var(--soft);margin-bottom:10px}#drop .set{display:flex;gap:12px}
+ #drop a{width:clamp(110px,13vw,210px);font-weight:700}#drop a .ph{width:100%;aspect-ratio:3/2!important;margin-bottom:8px}
+ #drop a:hover,#drop a.on{color:var(--red)}
+ .filters{top:54px}
+}
+@media(min-width:1021px){.side{position:sticky;top:80px;align-self:start;height:calc(100vh - 160px);display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto}.side>*{flex-shrink:0}}
+@media(min-width:761px){main .block,main>.filters,.morework h4{width:100%;max-width:960px;margin-left:auto;margin-right:auto}main .block{margin-bottom:26px}}
+@media(min-width:1021px){.project{grid-template-columns:230px minmax(0,1fr)}.video{max-height:calc(100vh - 110px);width:100%}}
+@media(min-width:761px){.shots .credits{grid-template-columns:max-content minmax(0,1fr);max-width:none;gap:4px 16px;margin:6px 0 0}.shots .credits dt{text-align:left;white-space:nowrap}.shots .credits dd{margin:0}}
+@media(min-width:761px) and (max-width:1020px){.project{grid-template-columns:1fr}.side{max-width:460px}}
+@media(max-width:760px){
+ .morework{margin:40px 0 0}
+ #mbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:20;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #ddd;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;transform:translateY(-101%);visibility:hidden;transition:transform .25s,visibility .25s,padding .25s}
+ #mbar.on{transform:none;visibility:visible}
+ #mbar .name{font-size:16px;transition:font-size .25s}
+ #mbar .role{max-height:0;overflow:hidden;font-weight:600;max-width:none;transition:max-height .25s}
+ #mbar .mnav{display:flex;gap:14px;font-size:13px;font-weight:500}
+ #mbar .mnav a{line-height:24px;transition:font-size .25s}#mbar .mnav a.on{color:var(--red)}
+ #mbar.big{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:14px}
+ #mbar.big .name{font-size:22px}#mbar.big .role{max-height:24px}
+ #mbar.big .mnav{flex-direction:column;align-items:flex-end;gap:0;font-size:19px}#mbar.big .mnav a{line-height:1.45}
+ body.mini .filters{top:45px}body.big .filters{top:115px}
+ nav .sub,nav button i{display:none!important}
+ .covers .block .row{display:block}.covers .block .row .ph{display:none;width:100%;height:auto;aspect-ratio:3/2!important}.covers .block .row .ph.main{display:block}
+ .credits{grid-template-columns:max-content minmax(0,max-content);justify-content:center;column-gap:8px}.credits dt{white-space:nowrap}
+ .info{gap:20px!important}.info>div:first-child{width:55%}
+ .info .text p{text-align:left;font-size:13.5px}
+ .info>div:last-child{border-top:1px solid #ddd}
+ .fold{margin:0;border-bottom:1px solid #ddd}
+ .fold[open]{padding-bottom:14px}
+ .fold summary{pointer-events:auto;cursor:pointer;display:flex;justify-content:space-between;margin:0;padding:14px 0}
+ .fold summary::after{content:"+";font-size:16px;font-weight:400}
+ .fold[open] summary::after{content:"–"}
+ #peek{display:none}
+ body{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;align-content:start}
+ aside{display:contents}
+ aside>div:first-child{grid-area:1/1;align-self:center;padding:0 0 0 16px}
+ aside .role{max-width:none;font-weight:600}
+ nav{grid-area:1/2;display:flex;flex-direction:column;align-items:flex-end;margin:0;padding:28px 16px 22px;font-size:20px;font-weight:500;letter-spacing:0}
+ nav>a,nav>button{display:block;width:auto;padding:3px 0;font-weight:500;line-height:1.45;text-align:right}
+ .foot{grid-area:3/1/4/3;margin:0;padding:0 16px 32px}
+ main{grid-area:2/1/3/3;min-width:0;margin:0;padding:4px 16px 48px}
+ .row{gap:6px}.block{margin-bottom:30px}
+ .filters{margin:-4px 0 8px;padding:10px 0}
+ .project{display:flex;flex-direction:column;margin:0;min-height:0}
+ .side{padding-top:8px}
+ .shots .row{flex-direction:column}.shots .row .ph{flex:none!important;width:100%}
+ .info{grid-template-columns:1fr;gap:24px}
+}
+</style>
+<aside id="side">
+ <div><a class="name" href="#home">kalum ko</a><div class="role">photographer + director</div></div>
+ <nav id="nav"></nav>
+ <div class="foot">
+  <p><span id="t1"></span><strong style="color:#042284">NYC 📍</strong></p>
+  <p><span id="t2"></span><strong style="color:#021f00">Kimberley, BC</strong></p>
+  <div class="links"><a href="mailto:kalum@kalumko.ca">Email</a><a href="https://vimeo.com/kalumko">Vimeo</a><a href="https://instagram.com/kalumko">Instagram</a></div>
+  <p style="margin-top:6px">kalum@kalumko.ca</p>
+ </div>
+</aside>
+<div id="mbar"><div><a class="name" href="#home">kalum ko</a><div class="role">photographer + director</div></div><div class="mnav"><a href="#stills" data-s="stills">Stills</a><a href="#motion" data-s="motion">Motion</a><a href="#information" data-s="information">Information</a></div><div id="drop"></div></div>
+<main id="app"></main>
+<div id="peek" aria-hidden="true"></div>
+<script>
+const SL={"home": "", "close": "close-to-home", "help": "friends", "tinder": "tinder", "wapo": "washington-post", "about": "about-now", "wip": "wip", "passing": "in-passing", "lyft": "lyft", "merc": "mercedes", "77": "77-and-1", "stills": "stills", "motion": "motion", "information": "information"},TITLES={"home": "Kalum Ko — Photographer + Director", "close": "Close to Home — Kalum Ko", "help": "Help From My Friends — Kalum Ko", "tinder": "Tinder — Kalum Ko", "wapo": "The Washington Post — Kalum Ko", "about": "About Now — Kalum Ko", "wip": "WIP — Kalum Ko", "passing": "In Passing — Kalum Ko", "lyft": "Lyft — Kalum Ko", "merc": "Mercedes-Benz — Kalum Ko", "77": "77 and 1 — Kalum Ko", "stills": "Stills — Kalum Ko", "motion": "Motion — Kalum Ko", "information": "Information — Kalum Ko"};
+const ROOT=new URL("./",location.href).pathname,KEY=Object.fromEntries(Object.entries(SL).map(([k,v])=>[v,k]));
+if(SL[location.hash.slice(1)]!==undefined&&location.hash)history.replaceState(null,"",ROOT+SL[location.hash.slice(1)]);
+const cur=()=>{const k=KEY[location.pathname.slice(ROOT.length).replace(/\.html$/,"").replace(/^index$|\/$/,"")];return k&&k!=="home"?"#"+k:""};
+const change=()=>{document.title=TITLES[cur().slice(1)||"home"];dispatchEvent(new Event("nav"))};
+const go=k=>{const u=ROOT+SL[k];if(location.pathname!==u){history.pushState(null,"",u);change()}};
+addEventListener("popstate",change);
+function links(){document.querySelectorAll('a[href^="#"]').forEach(a=>{const k=a.getAttribute("href").slice(1);if(SL[k]!==undefined){a.dataset.go=k;a.setAttribute("href",ROOT+SL[k])}})}
+new MutationObserver(links).observe(document.body,{childList:true,subtree:true});links();
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();go(a.dataset.go)});
+const D={"P": {"close": {"t": "Close to Home", "tag": "Personal", "sub": "Ongoing Project", "body": "Close to Home is an ongoing project inspired by my upbringing in Kimberley, BC.<br><br>Set in British Columbia’s Kootenay region, it explores the decision of whether or not to stay in your hometown.", "extra": [["Press", ["<a href=\"https://www.lensculture.com/articles/kalum-ko-close-to-home\" target=\"_blank\" rel=\"noopener\">LensCulture</a>", "<a href=\"https://www.booooooom.com/2024/09/11/close-to-home-by-photographer-kalum-ko/\" target=\"_blank\" rel=\"noopener\">BOOOOOOOM</a>"]], ["Awards &amp; Recognition", ["<a href=\"https://www.lensculture.com/2024-lensculture-emerging-talent-award-winners\" target=\"_blank\" rel=\"noopener\">LensCulture - Juror’s Pick</a>", "<a href=\"https://www.oneclub.org/articles/-view/young-guns-23-kalum-ko/\" target=\"_blank\" rel=\"noopener\">Young Guns - Winner</a>", "<a href=\"https://submit.luciefoundation.org/winner/zoom.php?eid=81-17917-24\" target=\"_blank\" rel=\"noopener\">Lucie Foundation - Finalist</a>", "NYT Portfolio Review - 2025", "<a href=\"https://www.lensculture.com/articles/lensculture-editors-lensculture-new-discoveries-at-photo-london-2025\" target=\"_blank\" rel=\"noopener\">Photo London - Group Exhibit</a>", "Canada Council for the Arts"]]], "images": [["img/cth-26-02-02-site-01-l1000143-2000px.webp", 1.25], ["img/cth-26-02-02-site-02-ko-02-edit-edit-5-2000px.webp", 0.8], ["img/cth-26-02-02-site-22-241117038192020010-1-2000px.jpg", 1.25], ["img/cth-26-02-02-site-08-68239-kko-cth-001-portra400-03-2000px.webp", 1.25], ["img/cth-26-02-02-site-09-68239-kko-cth-007-portra800-5-04-2000px.jpg", 1.25], ["img/cth-26-02-02-site-11-79888-kko-closetohome-002-04-2000px-7.webp", 1.25], ["img/cth-26-02-02-hockey-04-79888-kko-closetohome-020-16-2000px.webp", 1.51], ["img/cth-26-02-02-site-04-kk170620011672-20200624-04-2000px.jpg", 0.8], ["img/cth-26-02-02-site-23-kko-4839-2000px.webp", 1.25], ["img/cth-26-02-02-site-05-000027270028-2000px.jpg", 1.51], ["img/cth-26-02-02-site-06-79888-kko-closetohome-017-06-2000px.jpg", 1.51], ["img/cth-26-02-02-site-07-90374-kko-012-30-2000px.webp", 1.51], ["img/cth-26-02-02-site-16-kko-1879-2000px.jpg", 1.5], ["img/cth-26-02-02-site-14-95178-kko-002-01-2000px.webp", 1.25], ["img/cth-26-02-02-site-21-000031390004-2000px.jpg", 1.25], ["img/cth-26-02-02-site-26-70146-kko-001-08-2000px.webp", 1.25], ["img/cth-26-02-02-hockey-08-79888-kko-closetohome-018-33-2000px.jpg", 1.51], ["img/cth-26-02-02-site-28-kk170620011675-20200624-04-2000px.jpg", 1.25]], "cover": [["img/kalum-ko-home-250101-02.webp", 0.79], ["img/kalum-ko-home-250101-06.jpg", 1.25], ["img/kalum-ko-home-250101-05.webp", 1.25]]}, "help": {"t": "Help From My Friends", "tag": "Personal", "sub": "Ongoing Series", "body": "You make it a little easier.", "images": [["img/ko-kalum-cth-25-12-28-39.jpg", 0.66], ["img/ko-kalum-cth-25-12-28-44.jpg", 1.51], ["img/ko-kalum-cth-25-12-28-41.jpg", 1.51], ["img/ko-kalum-cth-25-12-28-42.jpg", 1.51], ["img/ko-kalum-cth-25-12-28-40.jpg", 1.5], ["img/ko-kalum-cth-25-12-28-46.webp", 0.66], ["img/ko-kalum-cth-25-12-28-73.webp", 0.67], ["img/ko-kalum-cth-25-12-28-37.webp", 1.5], ["img/ko-kalum-cth-25-12-28-54.webp", 1.5], ["img/ko-kalum-cth-25-12-28-64.jpg", 1.51], ["img/ko-kalum-cth-25-12-28-71.jpg", 1.5], ["img/ko-kalum-cth-25-12-28-70.jpg", 0.66], ["img/ko-kalum-cth-25-12-28-55.jpg", 1.5], ["img/ko-kalum-cth-25-12-28-45.jpg", 1.5], ["img/ko-kalum-cth-25-12-28-56.webp", 1.5], ["img/ko-kalum-cth-25-12-28-38.webp", 1.5], ["img/ko-kalum-cth-25-12-28-49.jpg", 1.5], ["img/ko-kalum-cth-25-12-28-61.jpg", 1.51], ["img/ko-kalum-cth-25-12-28-48.webp", 1.51], ["img/ko-kalum-cth-25-12-28-36.jpg", 1.5]], "cover": [["img/ko-kalum-cth-25-12-28-44.jpg", 1.51], ["img/kalum-ko-friends-250101-03-4000px-300dpi.jpg", 1.5], ["img/kalum-ko-friends-250101-01-4000px-300dpi.jpg", 1.5]]}, "tinder": {"t": "Tinder", "tag": "Commercial", "sub": "It Starts With A Swipe", "body": "Featuring Evan Mock, Lana Condor, Libby Larkin, Dezi, Alectra, and Noah Toth", "extra": [["", ["Client: Tinder", "Agency: Mischief", "Prod Co.: Smuggler", "Director: rubberband."]]], "images": [["img/tinder-26-02-17-slx-35-tinder-26-02-02-slx-01-s1-0496-edit-e.webp", 0.67], ["img/tinder-rain-exhale.jpg", 1.5], ["img/tinder-rain-wide.webp", 1.5], ["img/tinder-26-02-17-slx-32-s3-0289-enhanced-nr-edit-2000px.webp", 0.8], ["img/tinder-taxi-interior.webp", 1.5], ["img/tinder-26-02-02-slx-05-tinder-rom-com-stills-taxi-idk-240621.webp", 1.78]], "cover": [["img/tinder-rain-exhale.jpg", 1.5], ["img/tinder-26-02-17-slx-35-tinder-26-02-02-slx-01-s1-0496-edit-e.webp", 0.67], ["img/tinder-26-02-02-slx-05-tinder-rom-com-stills-taxi-idk-240621.webp", 1.78]]}, "wapo": {"t": "The Washington Post", "tag": "Commercial", "sub": "Relentless", "body": "Featuring The Washington Post’s journalists and team behind the Flock Camera stalking investigation.<br><br>65,000 copies of this limited-edition paper were delivered to subscribers and decision-makers across the country, including members of the Senate, city councils, mayors and the White House.", "extra": [["", ["Client: Washington Post", "Agency: Uncommon Creative Studio"]], ["Press", ["<a href=\"https://adage.com/creativity/work/aa-washington-post-relentless/\" target=\"_blank\" rel=\"noopener\">Ad Age</a>", "<a href=\"https://www.creativereview.co.uk/washington-post-journalism-relentless-campaign-uncommon/\" target=\"_blank\" rel=\"noopener\">Creative Review</a>"]]], "images": [["img/jasmine-golden-relentless-584-v2-2500px.jpg", 0.67], ["img/alexis-fitts-relentless-1918-2500px.jpg", 0.67], ["img/aaron-shafer-relentless-1095-2500px.webp", 1.5], ["img/untitled-1-2500px.jpg", 0.8], ["img/aaron-shafer-relentless-1172-2500px.jpg", 0.67], ["img/alexis-fitts-relentless-1977-2500px.jpg", 0.67], ["img/dan-diamond-relentless-795-2500px.jpg", 0.67], ["img/jasmine-golden-relentless-426-2500px.jpg", 0.67], ["img/douglas-macmillan-relentless-1786-2500px.webp", 0.67]], "cover": [["img/jasmine-golden-relentless-584-v2-2500px.jpg", 0.67], ["img/aaron-shafer-relentless-1095-2500px.webp", 1.5], ["img/aaron-shafer-relentless-1172-2500px.jpg", 0.67]]}, "about": {"t": "About Now", "tag": "Personal", "sub": "Personal Project", "body": "Featuring Phong Bui of The Brooklyn Rail in his Greenpoint studio.", "vimeo": "1212621218", "credits": [["Director", "Kalum Ko"], ["Cinematographer", "Evan Ciniello"], ["Gaffer &amp; Swing", "John MacKay"], ["Editor", "Alex Pieterse, Church Edit"], ["Colorist", "Nielsan Bohl, Selected Works"], ["Sound Design &amp; Mix", "Michael Le, Past Tense Studio"]], "extra": [["Press", ["<a href=\"https://www.nowness.com/picks/about-now-with-phong-bui-kalum-ko\" target=\"_blank\" rel=\"noopener\">Nowness</a>", "<a href=\"https://shots.net/news/view/kalum-ko-draws-inspiration-from-phong-bui\" target=\"_blank\" rel=\"noopener\">Shots</a>", "<a href=\"https://directorslibrary.com/2026/latest/shorts/documentary-short/about-now-with-phong-bui/\" target=\"_blank\" rel=\"noopener\">Directors’ Library</a>"]]], "cover": [["img/sunbw.webp", 1.67], ["img/widebw.webp", 1.67]]}, "wip": {"t": "WIP", "tag": "Personal", "sub": "Personal Project", "body": "Wandering NYC’s streets, hoping for chance encounters.", "vimeo": "759624626", "credits": [["Directed, Shot, and Edited", "Kalum Ko"], ["Music", "‘Failing to Meditate’ by Maceo Frost"], ["Created with the Support from", "Common Good"], ["Special Thanks", "Henry Lu + Colin Murdock"]], "extra": [["Press", ["<a href=\"https://www.nowness.com/story/kalum-ko-wip\" target=\"_blank\" rel=\"noopener\">Nowness</a>", "<a href=\"https://www.shots.net/news/view/kalum-kos-chance-encounters\" target=\"_blank\" rel=\"noopener\">Shots</a>", "<a href=\"https://directorslibrary.com/2022/latest/shorts/documentary-short/wip/\" target=\"_blank\" rel=\"noopener\">Directors Library</a>", "<a href=\"https://www.thetrenchmag.com/stories/kalum-ko\" target=\"_blank\" rel=\"noopener\">The Trench</a>"]], ["Awards &amp; Recognition", ["<a href=\"https://winners.webbyawards.com/2023/video-film/general-video-film/art-experimental/238161/wip\" target=\"_blank\" rel=\"noopener\">Webby Awards</a>", "<a href=\"https://www.oneclub.org/articles/-view/young-guns-23-kalum-ko/\" target=\"_blank\" rel=\"noopener\">Young Guns</a>"]]], "cover": [["img/kalum-ko-wip-v08-final-prores-4k.webp", 1.89], ["img/beach-compressed.webp", 1.9]]}, "lyft": {"t": "Lyft", "tag": "Commercial", "sub": "The Art of Arrival", "body": "Featuring Henrik Lundqvist, Sai De Silva, and Roze Traore.", "vimeo": "1248164508?h=6a067d16a2", "credits": [["Client", "Lyft"], ["Agency", "Zulu Alpha Kilo NY"], ["Production", "Greenpoint Pictures"], ["Director", "Kalum Ko"], ["Director of Photography", "Danyal Khan Niazi"], ["Editor", "Joe Walker"], ["Color", "Kevin Wu, FEATHER"], ["Sound Design &amp; Mix", "Michael Le, Past Tense Studio"]], "extra": [["Press", ["<a href=\"https://adage.com/creativity/campaigns-commercials/aa-new-creative-ads-elf-etsy-ikea-kia-levis-lyft-mini-sainsburys-tesco-wendys/\" target=\"_blank\" rel=\"noopener\">Ad Age</a>", "<a href=\"https://shots.net/news/view/lyft-celebrates-the-art-of-arrival\" target=\"_blank\" rel=\"noopener\">Shots</a>", "<a href=\"https://www.campaigncanada.ca/article/lyft-makes-the-journey-part-of-the-entrance-in-lyft-black-campaign/40w755anqfskf3gaa6dje7n3mg\" target=\"_blank\" rel=\"noopener\">Campaign</a>", "<a href=\"https://www.adsoftheworld.com/campaigns/the-art-of-arrival\" target=\"_blank\" rel=\"noopener\">Ads of the World</a>"]]], "cover": [["img/lyft-dc-03-conform-2.webp", 1.78], ["img/lyft-dc-03-conform.webp", 1.78]]}, "merc": {"t": "Mercedes-Benz", "tag": "Commercial", "sub": "The Detour", "body": "Reflections with photographer Jason Charles Hill while on assignment in Patagonia.", "vimeo": "248692917", "credits": [["Client", "Mercedes-Benz"], ["Agency", "OSK - Cologne"], ["Cinematographer", "Christopher Clark"], ["Score", "Landis Tanaka"], ["Sound", "Keith White at KWA"]], "extra": [["Press", ["<a href=\"https://www.theinertia.com/?p=171530\" target=\"_blank\" rel=\"noopener\">The Inertia</a>", "<a href=\"https://airows.com/travel/jason-charles-hill-mercedes-patagonia-video\" target=\"_blank\" rel=\"noopener\">Airows</a>"]]], "cover": [["img/mercedes-gif-v04.webp", 2.0], ["img/mercedes-gif-v03.webp", 2.0]]}, "77": {"t": "77 and 1", "tag": "Commissioned", "sub": "Trailer - Director’s Cut", "body": "A documentary short focused on the people of Chicago, playing at Navy Pier.", "vimeo": "1036942274?h=e5cd505c81", "credits": [["Director", "Kalum Ko"], ["Producer", "Shin Campos"], ["Cinematography", "Leo Hoorn &amp; Christopher Clark"], ["Local Producers", "Fenell Doremus &amp; Zak Piper"]], "cover": [["img/6.webp", 1.44], ["img/chicago-gif-v02.webp", 1.44]]}, "passing": {"t": "In Passing", "tag": "Personal", "sub": "Personal Project", "body": "Filmed on the Tokyo subway after a month alone in a new city.", "vimeo": "265239356", "credits": [["Directed, Shot, and Edited", "Kalum Ko"]], "extra": [["Press", ["<a href=\"https://www.thetrenchmag.com/stories/kalum-ko\" target=\"_blank\" rel=\"noopener\">The Trench</a>"]], ["Recognition", ["Young Director Award, Nominee"]]], "cover": [["img/tokyo-v01.webp", 2.35], ["img/kalum-ko-alone-h264-4k-1.webp", 2.41]]}}, "home": ["close", "wip", "tinder", "lyft", "wapo", "help", "about", "merc", "77", "passing"], "stills": ["close", "tinder", "wapo", "help"], "motion": ["wip", "lyft", "merc", "77", "about", "passing"]};
+const P=D.P,$=i=>document.getElementById(i),app=$("app");
+// Images currently load from Cargo. Replace BASE with your own folder before cancelling Cargo.
+const BASE="https://freight.cargo.site/w/1500/i/";
+const SS={"img/aaron-shafer-relentless-1095-2500px.webp": ["img/aaron-shafer-relentless-1095-2500px-s.webp", 1200, 2000], "img/aaron-shafer-relentless-1172-2500px.jpg": ["img/aaron-shafer-relentless-1172-2500px-s.webp", 900, 1334], "img/alexis-fitts-relentless-1918-2500px.jpg": ["img/alexis-fitts-relentless-1918-2500px-s.webp", 900, 1334], "img/alexis-fitts-relentless-1977-2500px.jpg": ["img/alexis-fitts-relentless-1977-2500px-s.webp", 900, 1334], "img/cth-26-02-02-hockey-04-79888-kko-closetohome-020-16-2000px.webp": ["img/cth-26-02-02-hockey-04-79888-kko-closetohome-020-16-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-hockey-08-79888-kko-closetohome-018-33-2000px.jpg": ["img/cth-26-02-02-hockey-08-79888-kko-closetohome-018-33-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-01-l1000143-2000px.webp": ["img/cth-26-02-02-site-01-l1000143-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-02-ko-02-edit-edit-5-2000px.webp": ["img/cth-26-02-02-site-02-ko-02-edit-edit-5-2000px-s.webp", 900, 1600], "img/cth-26-02-02-site-04-kk170620011672-20200624-04-2000px.jpg": ["img/cth-26-02-02-site-04-kk170620011672-20200624-04-2000px-s.webp", 900, 1600], "img/cth-26-02-02-site-05-000027270028-2000px.jpg": ["img/cth-26-02-02-site-05-000027270028-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-06-79888-kko-closetohome-017-06-2000px.jpg": ["img/cth-26-02-02-site-06-79888-kko-closetohome-017-06-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-07-90374-kko-012-30-2000px.webp": ["img/cth-26-02-02-site-07-90374-kko-012-30-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-08-68239-kko-cth-001-portra400-03-2000px.webp": ["img/cth-26-02-02-site-08-68239-kko-cth-001-portra400-03-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-09-68239-kko-cth-007-portra800-5-04-2000px.jpg": ["img/cth-26-02-02-site-09-68239-kko-cth-007-portra800-5-04-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-11-79888-kko-closetohome-002-04-2000px-7.webp": ["img/cth-26-02-02-site-11-79888-kko-closetohome-002-04-2000px-7-s.webp", 1200, 2000], "img/cth-26-02-02-site-14-95178-kko-002-01-2000px.webp": ["img/cth-26-02-02-site-14-95178-kko-002-01-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-16-kko-1879-2000px.jpg": ["img/cth-26-02-02-site-16-kko-1879-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-21-000031390004-2000px.jpg": ["img/cth-26-02-02-site-21-000031390004-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-22-241117038192020010-1-2000px.jpg": ["img/cth-26-02-02-site-22-241117038192020010-1-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-23-kko-4839-2000px.webp": ["img/cth-26-02-02-site-23-kko-4839-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-26-70146-kko-001-08-2000px.webp": ["img/cth-26-02-02-site-26-70146-kko-001-08-2000px-s.webp", 1200, 2000], "img/cth-26-02-02-site-28-kk170620011675-20200624-04-2000px.jpg": ["img/cth-26-02-02-site-28-kk170620011675-20200624-04-2000px-s.webp", 1200, 2000], "img/dan-diamond-relentless-795-2500px.jpg": ["img/dan-diamond-relentless-795-2500px-s.webp", 900, 1334], "img/douglas-macmillan-relentless-1786-2500px.webp": ["img/douglas-macmillan-relentless-1786-2500px-s.webp", 900, 1334], "img/jasmine-golden-relentless-426-2500px.jpg": ["img/jasmine-golden-relentless-426-2500px-s.webp", 900, 1334], "img/jasmine-golden-relentless-584-v2-2500px.jpg": ["img/jasmine-golden-relentless-584-v2-2500px-s.webp", 900, 1334], "img/kalum-ko-friends-250101-01-4000px-300dpi.jpg": ["img/kalum-ko-friends-250101-01-4000px-300dpi-s.webp", 1200, 2000], "img/kalum-ko-friends-250101-03-4000px-300dpi.jpg": ["img/kalum-ko-friends-250101-03-4000px-300dpi-s.webp", 1200, 2000], "img/kalum-ko-home-250101-02.webp": ["img/kalum-ko-home-250101-02-s.webp", 900, 1584], "img/kalum-ko-home-250101-05.webp": ["img/kalum-ko-home-250101-05-s.webp", 1200, 2000], "img/kalum-ko-home-250101-06.jpg": ["img/kalum-ko-home-250101-06-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-36.jpg": ["img/ko-kalum-cth-25-12-28-36-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-37.webp": ["img/ko-kalum-cth-25-12-28-37-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-38.webp": ["img/ko-kalum-cth-25-12-28-38-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-39.jpg": ["img/ko-kalum-cth-25-12-28-39-s.webp", 900, 1326], "img/ko-kalum-cth-25-12-28-40.jpg": ["img/ko-kalum-cth-25-12-28-40-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-41.jpg": ["img/ko-kalum-cth-25-12-28-41-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-42.jpg": ["img/ko-kalum-cth-25-12-28-42-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-44.jpg": ["img/ko-kalum-cth-25-12-28-44-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-45.jpg": ["img/ko-kalum-cth-25-12-28-45-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-46.webp": ["img/ko-kalum-cth-25-12-28-46-s.webp", 900, 1326], "img/ko-kalum-cth-25-12-28-48.webp": ["img/ko-kalum-cth-25-12-28-48-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-49.jpg": ["img/ko-kalum-cth-25-12-28-49-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-54.webp": ["img/ko-kalum-cth-25-12-28-54-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-55.jpg": ["img/ko-kalum-cth-25-12-28-55-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-56.webp": ["img/ko-kalum-cth-25-12-28-56-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-61.jpg": ["img/ko-kalum-cth-25-12-28-61-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-64.jpg": ["img/ko-kalum-cth-25-12-28-64-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-70.jpg": ["img/ko-kalum-cth-25-12-28-70-s.webp", 900, 1326], "img/ko-kalum-cth-25-12-28-71.jpg": ["img/ko-kalum-cth-25-12-28-71-s.webp", 1200, 2000], "img/ko-kalum-cth-25-12-28-73.webp": ["img/ko-kalum-cth-25-12-28-73-s.webp", 900, 1334], "img/portrait-rooftop-4x5.webp": ["img/portrait-rooftop-4x5-s.webp", 900, 1280], "img/tinder-26-02-02-slx-05-tinder-rom-com-stills-taxi-idk-240621.webp": ["img/tinder-26-02-02-slx-05-tinder-rom-com-stills-taxi-idk-240621-s.webp", 1200, 2000], "img/tinder-26-02-17-slx-32-s3-0289-enhanced-nr-edit-2000px.webp": ["img/tinder-26-02-17-slx-32-s3-0289-enhanced-nr-edit-2000px-s.webp", 900, 1600], "img/tinder-26-02-17-slx-35-tinder-26-02-02-slx-01-s1-0496-edit-e.webp": ["img/tinder-26-02-17-slx-35-tinder-26-02-02-slx-01-s1-0496-edit-e-s.webp", 900, 1334], "img/tinder-rain-exhale.jpg": ["img/tinder-rain-exhale-s.webp", 1200, 2000], "img/tinder-rain-wide.webp": ["img/tinder-rain-wide-s.webp", 1200, 2400], "img/tinder-taxi-interior.webp": ["img/tinder-taxi-interior-s.webp", 1200, 2400], "img/untitled-1-2500px.jpg": ["img/untitled-1-2500px-s.webp", 900, 1600]};
+const ph=([p,r],alt)=>`<div class="ph" style="flex:${r} 1 0;aspect-ratio:${r}"><img loading="lazy" ${SS[p]?`sizes="auto, 100vw" srcset="${SS[p][0]} ${SS[p][1]}w, ${p} ${SS[p][2]}w" `:""}src="${/^(http|img\/)/.test(p)?p:BASE+p}" decoding="async" alt="${alt}" onerror="this.remove()"></div>`;
+const near=c=>c.reduce((b,x)=>Math.abs(x[1]-1.5)<Math.abs(b[1]-1.5)?x:b);
+const blocks=ids=>ids.map(i=>`<a class="block" href="#${i}"><div class="row">${P[i].cover.map(c=>c===near(P[i].cover)?ph(c,P[i].t).replace('class="ph"','class="ph main"'):ph(c,P[i].t)).join("")}</div><h3>${P[i].t}</h3><p>${P[i].tag}</p></a>`).join("");
+function rows(list){const out=[];let r=[],s=0;for(const x of list){r.push(x);s+=x[1];if(s>=2){out.push(r);r=[];s=0}}if(r.length)out.push(r);
+ return out.map(r=>{const s=r.reduce((a,x)=>a+x[1],0);return `<div class="row">${r.map(x=>ph(x,"")).join("")}${s<2?`<div style="flex:${2.3-s} 1 0"></div>`:""}</div>`}).join("")}
+function project(p){
+ const more=(p.extra||[]).map(([h,l])=>`<div class="more"><b>${h}</b>${l.join("<br>")}</div>`).join("");
+ const cred=p.vimeo?`<dl class="credits">${p.credits.map(([a,b])=>`<dt${a.startsWith("Directed, Shot")?' class="one"':""}>${a}</dt><dd>${b}</dd>`).join("")}</dl>`:"";
+ const media=p.vimeo?`<div class="video"><a href="https://vimeo.com/${p.vimeo.replace("?h=","/")}">Watch on Vimeo ↗</a><iframe src="https://player.vimeo.com/video/${p.vimeo}" allow="fullscreen; picture-in-picture" title="${p.t}"></iframe></div>${cred}`:rows(p.images);
+ return `<div class="project"><div class="side"><h1>${p.t}</h1><h2>${p.sub}</h2><p>${p.body}</p>${more}</div><div class="shots">${media}</div></div>`}
+const info=`<div class="info"><div><div class="ph" style="aspect-ratio:0.8"><img src="img/portrait-rooftop-4x5.webp" alt="Kalum Ko" onerror="this.remove()"></div></div><div class="text">
+<p>Kalum Ko is a Brooklyn-based photographer and director working in a documentary style.</p>
+<p>Raised in Kimberley, BC, a one-stoplight town in the Canadian Rockies, he began making ski films at 13 with his mom’s camera.</p>
+<p>Since then, his work has taken him to over 35 countries, collaborating with brands and publications including <i>Mercedes-Benz</i>, <i>The Washington Post</i>, and <i>Condé Nast</i>.</p>
+<p>An <i>ADC Young Guns</i> winner and <i>Young Director Award</i> nominee, Kalum was named the 2026 <i>Levine/Leavitt Artist in Residence</i> and a <i>Juror’s Pick in LensCulture’s Emerging Talent Awards</i>.</p>
+<p>His work has been featured by <i>National Geographic</i>, <i>NOWNESS</i>, and <i>BOOOOOOOM</i>, and exhibited at <i>Photo London</i>.</p>
+<p>His practice is rooted in human connection and a curiosity for everyday life. Whether working with non-actors or high-profile talent, his approach is grounded in building trust and finding unguarded moments.</p>
+<p>Alongside his commercial work, he develops independent projects exploring themes of identity, belonging, and community. <i>Close to Home</i> and his current trans-Canada project have received support from the <i>Canada Council for the Arts</i>.</p>
+<h4>CONTACT</h4><p><a class="hi" href="mailto:kalum@kalumko.ca">kalum@kalumko.ca</a><br><a class="hi" href="https://instagram.com/kalumko">Instagram: @kalumko</a></p>
+<h4>COMMERCIAL REPRESENTATION</h4><p>USA<br>Motion - <a class="hi" href="https://greenpointpictures.com/directors/kalum-ko/">Greenpoint Pictures</a></p><p>CANADA<br>Motion - <a class="hi" href="https://commongood.tv/kalum-ko">Common Good</a></p></div><div>
+<details class="fold" open><summary>SELECT CLIENTS &amp; AGENCIES</summary>Condé Nast, General Electric, Kraft, Lyft, Mercedes-Benz, Meta, Tinder, The Washington Post<br><br>Droga5, GUT, Mischief, Rethink, Uncommon Creative Studio, Zulu Alpha Kilo NYC</details>
+<details class="fold" open><summary>AWARDS &amp; RECOGNITION</summary><a href="https://www.oneclub.org/articles/-view/young-guns-23-kalum-ko/" target="_blank" rel="noopener">ADC Young Guns</a>, Winner, 2025<br><a href="https://www.oneclub.org/press/-adcyg23-special-awards" target="_blank" rel="noopener">Levine/Leavitt Artist in Residence</a>, ADC Young Guns, 2026<br><a href="https://www.lensculture.com/2024-lensculture-emerging-talent-award-winners" target="_blank" rel="noopener">LensCulture Emerging Talent</a>, Juror’s Pick, 2024<br><a href="https://www.youngdirectoraward.com/2019-shortlist/" target="_blank" rel="noopener">Young Director Award</a>, Nominee, 2019<br><a href="https://www.lensculture.com/articles/lensculture-editors-lensculture-new-discoveries-at-photo-london-2025" target="_blank" rel="noopener">Photo London</a>, LensCulture group show, 2025<br>New York Times Portfolio Review, 2025<br><a href="https://submit.luciefoundation.org/winner/zoom.php?eid=81-17917-24" target="_blank" rel="noopener">Lucie Scholarship</a>, Finalist, 2024<br><a href="https://winners.webbyawards.com/2023/video-film/general-video-film/art-experimental/238161/wip" target="_blank" rel="noopener">Webby Awards</a>, Nominee, 2023<br>Canada Council for the Arts, Grant</details>
+<details class="fold" open><summary>PRESS</summary><a href="https://www.nowness.com/story/kalum-ko-wip" target="_blank" rel="noopener">Nowness</a><br><a href="https://www.booooooom.com/2024/09/11/close-to-home-by-photographer-kalum-ko/" target="_blank" rel="noopener">BOOOOOOOM</a><br><a href="https://www.oneclub.org/articles/-view/young-guns-23-kalum-ko/" target="_blank" rel="noopener">The One Club</a><br><a href="https://www.lensculture.com/articles/kalum-ko-close-to-home" target="_blank" rel="noopener">LensCulture</a><br><a href="https://www.nationalgeographic.com/environment/article/skating-canadian-ice-rinks-warming-winters" target="_blank" rel="noopener">National Geographic</a><br><a href="https://directorslibrary.com/2022/latest/shorts/documentary-short/wip/" target="_blank" rel="noopener">Directors Library</a><br><a href="https://www.thetrenchmag.com/stories/kalum-ko" target="_blank" rel="noopener">The Trench</a><br><a href="https://shots.net/news/view/lyft-celebrates-the-art-of-arrival" target="_blank" rel="noopener">Shots</a></details></div></div>`;
+const peek=$("peek"),canHover=matchMedia("(hover:hover) and (min-width:761px)");
+const PAGES={stills:"close",motion:"wip"};
+function show(a){
+ const k=a.dataset.k||a.dataset.go||(a.getAttribute("href")||"").slice(1);
+ let html;
+ if(k==="information")html=`<div style="width:50%">${ph(["img/portrait-rooftop-4x5.webp",0.8],"")}</div>`;
+ else{const p=P[PAGES[k]||k];if(!p)return hide();html=`<div class="row">${p.cover.map(c=>ph(c,"")).join("")}</div>`}
+ peek.innerHTML=html.replace(/ loading="lazy"/g,"");
+ peek.style.top=Math.max(8,Math.min(a.getBoundingClientRect().top-12,innerHeight-peek.offsetHeight-8))+"px";
+ peek.classList.add("on")}
+function hide(){peek.classList.remove("on")}
+for(const[on,off]of[["mouseover","mouseout"],["focusin","focusout"]]){
+ $("nav").addEventListener(on,e=>{const a=e.target.closest(".sub a");if(a&&canHover.matches)show(a)});
+ $("nav").addEventListener(off,e=>{const a=e.target.closest(".sub a");if(a&&!a.contains(e.relatedTarget))hide()})}
+addEventListener("nav",hide);
+let filter="All";
+const listing=(ids,h)=>`<div class="filters">${["All","Personal","Commercial"].map(f=>`<button data-f="${f}" aria-pressed="${f===filter}">${f}</button>`).join("")}</div>`+blocks(ids.filter(i=>filter==="All"||(P[i].tag==="Personal")===(filter==="Personal")));
+app.onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;app.innerHTML=listing(D[cur().slice(1)]||D.home,cur().slice(1));scrollTo(0,0)};
+let open="";
+function nav(h){
+ const menu=(key,label,a,b)=>{const l=x=>x.map(i=>`<a href="#${i}" class="${i===h?"on":""}">${P[i].t}</a>`).join("");
+  return `<button data-k="${key}" class="${open===key?"on":""}" aria-expanded="${open===key}">${label}<i>▶</i></button><div class="sub ${open===key?"open":""}"><b>Personal</b>${l(a)}<b>Commercial</b>${l(b)}</div>`};
+ $("nav").innerHTML=menu("stills","Stills",["close","help"],["tinder","wapo"])+menu("motion","Motion",["about","wip","passing"],["lyft","merc","77"])+`<a href="#information" class="${h==="information"?"on":""}">Information</a>`}
+function moreWork(h){const list=D.motion.includes(h)?D.motion:D.stills,i=list.indexOf(h);
+ return `<div class="morework covers"><h4>Up next</h4>${blocks([...list.slice(i+1),...list.slice(0,i)])}</div>`}
+function route(){
+ filter="All";
+ const h=cur().slice(1)||"home";
+ open=D.stills.includes(h)||h==="stills"?"stills":D.motion.includes(h)||h==="motion"?"motion":"";
+ document.body.classList.toggle("proj",!!P[h]);app.classList.toggle("covers",h==="stills"||h==="motion"||h==="home");
+ app.innerHTML=P[h]?project(P[h])+moreWork(h):h==="information"?info:listing(D[h]||D.home,h);
+ if(matchMedia("(max-width:760px)").matches)app.querySelectorAll(".fold").forEach(d=>d.open=false);
+ app.classList.remove("in");void app.offsetWidth;app.classList.add("in");
+ nav(h);scrollTo(0,0)}
+$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(cur()!=="#"+k)go(k);else{open=open===k?"":k;filter="All";app.innerHTML=listing(D[k],k);nav(k)}};
+document.querySelector("a.name").addEventListener("click",()=>{if(cur()==="")route()});
+function clock(){for(const[i,z]of[["t1","America/New_York"],["t2","Etc/GMT+6"]])$(i).textContent=new Date().toLocaleTimeString("en-US",{timeZone:z,hour:"2-digit",minute:"2-digit"})}
+matchMedia("(max-width:760px)").addEventListener("change",e=>app.querySelectorAll(".fold").forEach(d=>d.open=!e.matches));
+clock();setInterval(clock,15000);
+let lastY=0;
+function mbar(){const y=scrollY,d=y-lastY,m=$("mbar"),on=y>130&&matchMedia("(max-width:760px)").matches;
+ if(!on)m.classList.remove("on","big");else{if(d>4)m.classList.remove("big");else if(d<-4&&m.classList.contains("on"))m.classList.add("big");m.classList.add("on")}
+ const big=m.classList.contains("big");document.body.classList.toggle("mini",on&&!big);document.body.classList.toggle("big",on&&big);
+ if(Math.abs(d)>4||!on)lastY=y}
+const GROUPS={stills:[["close","help"],["tinder","wapo"]],motion:[["about","wip","passing"],["lyft","merc","77"]]};
+function drop(k){const d=$("drop"),g=GROUPS[k];if(!g)return d.classList.remove("open");
+ d.innerHTML=g.map((ids,n)=>`<div><h4>${n?"Commercial":"Personal"}</h4><div class="set">${ids.map(i=>`<a href="#${i}" class="${cur()==="#"+i?"on":""}">${ph(near(P[i].cover),"").replace(' loading="lazy"',"")}${P[i].t}</a>`).join("")}</div></div>`).join("");
+ d.classList.add("open")}
+for(const ev of["mouseover","focusin"])$("mbar").addEventListener(ev,e=>{if(e.target.closest("#drop")||!canHover.matches)return;const a=e.target.closest("a");if(a)drop(a.dataset.s)});
+$("mbar").addEventListener("mouseleave",()=>drop());
+$("mbar").addEventListener("focusout",e=>{if(!$("mbar").contains(e.relatedTarget))drop()});
+addEventListener("keydown",e=>{if(e.key==="Escape")drop()});
+addEventListener("nav",()=>drop());
+function mark(){const h=cur().slice(1),sec=h==="information"?h:open;$("mbar").querySelectorAll("[data-s]").forEach(a=>a.classList.toggle("on",a.dataset.s===sec))}
+$("mbar").onclick=e=>{const a=e.target.closest("a");if(a&&a.dataset.go===(cur().slice(1)||"home"))route()};
+addEventListener("scroll",mbar,{passive:true});addEventListener("resize",mbar);
+addEventListener("nav",route);addEventListener("nav",()=>{mark();mbar()});route();mark();
+</script>
+</body>
+</html>
