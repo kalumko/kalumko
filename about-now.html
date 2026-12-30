@@ -38,6 +38,11 @@ button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
 .block:hover .row::after,.block:focus-visible .row::after{opacity:1;transform:none}}
 @media(min-width:761px){#mbar::after{content:"";position:fixed;left:0;right:0;top:54px;height:100vh;z-index:-1;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s ease}
 #mbar:has(#drop.open)::after{opacity:1}#drop.open{animation:fadein .3s ease}}
+@media(hover:none){.block .row{position:relative}
+.block .ph img{transition:opacity .7s ease,transform .45s cubic-bezier(.2,.7,.2,1),filter .25s ease}
+.block.tapped .ph img{transform:scale(1.03);filter:brightness(.78)}
+.block .row::after{content:"View";position:absolute;inset:0;display:grid;place-items:center;padding:0;color:#fff;font-weight:700;font-size:14px;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.block.tapped .row::after{opacity:1;transform:none}.block{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.block.tapped .ph img,.block.tapped .row::after{transition-duration:.18s}}
 </style>
 </head>
 <body>
@@ -119,20 +124,20 @@ a{transition:color .3s ease}
 @media(min-width:761px) and (max-width:1020px){.project{grid-template-columns:1fr}.side{max-width:460px}}
 @media(max-width:760px){
  .morework{margin:40px 0 0}
- #mbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:20;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #ddd;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;transform:translateY(-101%);visibility:hidden;transition:transform .25s,visibility .25s,padding .25s}
+ #mbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:20;justify-content:space-between;align-items:center;background:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;transform:translateY(-101%);visibility:hidden;overflow:hidden;transition:transform .8s cubic-bezier(.3,.6,.2,1),visibility .8s}
  #mbar.on{transform:none;visibility:visible}
- #mbar .name{font-size:16px;transition:font-size .25s}
- #mbar .role{max-height:0;overflow:hidden;font-weight:600;max-width:none;transition:max-height .25s}
+ #mbar .name{font-size:16px;display:inline-block}
+ #mbar .role{max-height:0;overflow:hidden;font-weight:600;max-width:none}
  #mbar .mnav{display:flex;gap:14px;font-size:13px;font-weight:500}
- #mbar .mnav a{line-height:24px;transition:font-size .25s}#mbar .mnav a.on{color:var(--red)}
+ #mbar .mnav a{line-height:24px}#mbar .mnav a.on{color:var(--red)}
  #mbar.big{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:14px}
  #mbar.big .name{font-size:22px}#mbar.big .role{max-height:24px}
  #mbar.big .mnav{flex-direction:column;align-items:flex-end;gap:0;font-size:19px}#mbar.big .mnav a{line-height:1.45}
- body.mini .filters{top:45px}body.big .filters{top:115px}
+ body.mini .filters,body.big .filters{top:calc(var(--bar,45px) - 1px)}
  nav .sub,nav button i{display:none!important}
  .covers .block .row{display:block}.covers .block .row .ph{display:none;width:100%;height:auto;aspect-ratio:3/2!important}.covers .block .row .ph.main{display:block}
  .credits{grid-template-columns:max-content minmax(0,max-content);justify-content:center;column-gap:8px}.credits dt{white-space:nowrap}
- .info{gap:20px!important}.info>div:first-child{width:55%}
+ .info{gap:20px!important}.info>div:first-child{width:82%;margin:0 auto;justify-self:center;align-self:center}
  .info .text p{text-align:left;font-size:13.5px}
  .info>div:last-child{border-top:1px solid #ddd}
  .fold{margin:0;border-bottom:1px solid #ddd}
@@ -250,10 +255,31 @@ function clock(){for(const[i,z]of[["t1","America/New_York"],["t2","Etc/GMT+6"]])
 matchMedia("(max-width:760px)").addEventListener("change",e=>app.querySelectorAll(".fold").forEach(d=>d.open=!e.matches));
 clock();setInterval(clock,15000);
 let lastY=0;
-function mbar(){const y=scrollY,d=y-lastY,m=$("mbar"),on=y>130&&matchMedia("(max-width:760px)").matches;
- if(!on)m.classList.remove("on","big");else{if(d>4)m.classList.remove("big");else if(d<-4&&m.classList.contains("on"))m.classList.add("big");m.classList.add("on")}
- const big=m.classList.contains("big");document.body.classList.toggle("mini",on&&!big);document.body.classList.toggle("big",on&&big);
- if(Math.abs(d)>4||!on)lastY=y}
+let travel=0,glides=[],want=null;
+function stopFade(){glides.forEach(a=>a.cancel());glides=[];want=null}
+function sync(){const m=$("mbar"),on=m.classList.contains("on"),big=m.classList.contains("big");document.body.classList.toggle("mini",on&&!big);document.body.classList.toggle("big",on&&big)}
+function setBig(v){const m=$("mbar");if((want??m.classList.contains("big"))===v)return;
+ stopFade();if(m.classList.contains("big")===v)return;
+ if(!m.classList.contains("on")||matchMedia("(prefers-reduced-motion:reduce)").matches){m.classList.toggle("big",v);return}
+ const els=[m.querySelector(".name"),m.querySelector(".role"),m.querySelector(".mnav")];want=v;
+ glides=els.map(e=>e.animate([{opacity:1},{opacity:0}],{duration:340,easing:"ease-in-out",fill:"forwards"}));
+ glides[0].onfinish=()=>{const h=m.offsetHeight;stopFade();m.classList.toggle("big",v);sync();
+  glides=els.map(e=>e.animate([{opacity:0},{opacity:0,offset:.2},{opacity:1}],{duration:850,easing:"ease-in-out"}));
+  glides.push(m.animate([{height:h+"px"},{height:m.offsetHeight+"px"}],{duration:650,easing:"cubic-bezier(.45,.05,.25,1)"}))}}
+function mbar(){const y=scrollY,d=y-lastY,m=$("mbar"),on=y>130&&matchMedia("(max-width:760px)").matches;lastY=y;
+ if(!on){travel=0;stopFade();m.classList.remove("on","big")}
+ else{travel=d*travel>0?travel+d:d;if(travel>24)setBig(false);else if(travel<-24&&m.classList.contains("on"))setBig(true);m.classList.add("on")}
+ sync()}
+let downAt=0;
+const unpress=()=>app.querySelectorAll("a.block.tapped").forEach(a=>a.classList.remove("tapped"));
+app.addEventListener("touchstart",e=>{const a=e.target.closest("a.block");unpress();if(a){downAt=Date.now();a.classList.add("tapped")}},{passive:true});
+for(const t of["touchend","touchcancel"])app.addEventListener(t,()=>setTimeout(unpress,Math.max(120,450-(Date.now()-downAt))),{passive:true});
+app.addEventListener("click",e=>{const a=e.target.closest("a.block");if(!a||!matchMedia("(hover:none)").matches)return;
+ if(a.dataset.shown){delete a.dataset.shown;return}
+ const wait=220-(Date.now()-downAt);if(wait<=0)return;
+ e.preventDefault();e.stopPropagation();a.classList.add("tapped");setTimeout(()=>{if(a.isConnected){a.dataset.shown="1";a.click()}},wait)},true);
+addEventListener("pageshow",unpress);
+new ResizeObserver(()=>{const h=$("mbar").offsetHeight;if(h)document.documentElement.style.setProperty("--bar",h+"px")}).observe($("mbar"),{box:"border-box"});
 const GROUPS={stills:[["close","help"],["tinder","wapo"]],motion:[["about","wip","passing"],["lyft","merc","77"]]};
 function drop(k){const d=$("drop"),g=GROUPS[k];if(!g)return d.classList.remove("open");
  d.innerHTML=g.map((ids,n)=>`<div><h4>${n?"Commercial":"Personal"}</h4><div class="set">${ids.map(i=>`<a href="#${i}" class="${cur()==="#"+i?"on":""}">${ph(near(P[i].cover),"").replace(' loading="lazy"',"")}${P[i].t}</a>`).join("")}</div></div>`).join("");
