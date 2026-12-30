@@ -19,6 +19,25 @@ body{background:#fff;color:var(--ink);font:400 12.6px/1.45 Inter,system-ui,sans-
 a{color:inherit;text-decoration:none}a:hover{color:var(--red)}
 .name,.block h3,.side h1{font-family:"Schibsted Grotesk",Inter,sans-serif}
 button{font:inherit;background:none;border:0;cursor:pointer;color:inherit}
+.shots .ph{cursor:zoom-in}
+#box{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:rgba(255,255,255,.98);overflow:hidden;touch-action:pinch-zoom}
+#box[open]{animation:fadein .35s ease}@keyframes fadein{from{opacity:0}}
+#box::backdrop{background:transparent}
+#box img{position:absolute;top:52px;left:56px;width:calc(100% - 112px);height:calc(100% - 104px);object-fit:contain;animation:fadein .35s ease}
+#box button{position:absolute;z-index:1;border:0;background:none;cursor:pointer;color:var(--ink);font:inherit;min-width:44px;min-height:44px}
+#box button:hover{color:var(--red)}
+#box button[hidden]{display:none}
+#box .x{top:8px;right:12px;font-weight:700}#box .pv,#box .nx{top:50%;margin-top:-22px;font-size:24px}#box .pv{left:6px}#box .nx{right:6px}
+#box .n{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:var(--soft);font-size:12.6px}
+@media(max-width:760px){#box img{top:56px;left:8px;width:calc(100% - 16px);height:calc(100% - 128px)}#box .pv,#box .nx{top:auto;bottom:6px;margin:0}}
+@media(prefers-reduced-motion:reduce){#box[open],#box img{animation:none}}
+@media(hover:hover){.block .row{position:relative}
+.block .ph img{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.block:hover .ph img,.block:focus-visible .ph img{transform:scale(1.03);filter:brightness(.78)}
+.block .row::after{content:"View";position:absolute;inset:0;display:grid;place-items:end start;padding:0 0 14px 16px;color:#fff;font-weight:700;font-size:14px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.block:hover .row::after,.block:focus-visible .row::after{opacity:1;transform:none}}
+@media(min-width:761px){#mbar::after{content:"";position:fixed;left:0;right:0;top:54px;height:100vh;z-index:-1;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .4s ease}
+#mbar:has(#drop.open)::after{opacity:1}#drop.open{animation:fadein .3s ease}}
 </style>
 </head>
 <body>
@@ -39,7 +58,8 @@ nav button[aria-expanded=true] i{transform:rotate(90deg)}
 main{margin-left:237px;padding:29px 32px 60px 0}
 .row{display:flex;gap:12px}
 .ph{position:relative;background:#eee;min-width:0;overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s ease}
+a{transition:color .3s ease}
 .block{display:block;margin-bottom:39px;container-type:inline-size}.block .row .ph{height:calc((100cqw - 12px) / 3.56)}
 .block h3{font-size:12.6px;color:var(--red);margin-top:15px;line-height:1.2}
 .block p{color:var(--soft);line-height:1.2;margin-top:2px}
@@ -58,7 +78,7 @@ main{margin-left:237px;padding:29px 32px 60px 0}
 .info .text p{margin-bottom:14px;text-align:justify;line-height:1.55}
 .info h4{font-size:12.6px;margin:0 0 12px}.info section{margin-bottom:34px;color:var(--soft);line-height:1.75}
 @media(min-width:1021px){.info{max-width:min(1100px,100% - 128px);margin:36px auto 0;gap:48px}}
-#peek{position:fixed;left:225px;width:420px;z-index:10;background:#fff;padding:12px;box-shadow:0 6px 30px rgba(0,0,0,.18);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+#peek{position:fixed;left:225px;width:420px;z-index:10;background:#fff;padding:12px;box-shadow:0 6px 30px rgba(0,0,0,.18);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s,top .35s ease}
 #peek.on{opacity:1;visibility:visible}
 #peek .row{gap:6px}
 .filters{display:flex;gap:20px;position:sticky;top:0;z-index:3;background:#fff;margin:-14px 0 8px;padding:14px 0 10px;font-weight:700}
@@ -150,6 +170,7 @@ main{margin-left:237px;padding:29px 32px 60px 0}
 <div id="mbar"><div><a class="name" href="#home">kalum ko</a><div class="role">photographer + director</div></div><div class="mnav"><a href="#stills" data-s="stills">Stills</a><a href="#motion" data-s="motion">Motion</a><a href="#information" data-s="information">Information</a></div><div id="drop"></div></div>
 <main id="app"></main>
 <div id="peek" aria-hidden="true"></div>
+<dialog id="box" aria-label="Image viewer"><button class="x">Close</button><button class="pv" aria-label="Previous image">←</button><button class="nx" aria-label="Next image">→</button><div class="n" aria-live="polite"></div></dialog>
 <script>
 const SL={"home": "", "close": "close-to-home", "help": "friends", "tinder": "tinder", "wapo": "washington-post", "about": "about-now", "wip": "wip", "passing": "in-passing", "lyft": "lyft", "merc": "mercedes", "77": "77-and-1", "stills": "stills", "motion": "motion", "information": "information"},TITLES={"home": "Kalum Ko — Photographer + Director", "close": "Close to Home — Kalum Ko", "help": "Help From My Friends — Kalum Ko", "tinder": "Tinder — Kalum Ko", "wapo": "The Washington Post — Kalum Ko", "about": "About Now — Kalum Ko", "wip": "WIP — Kalum Ko", "passing": "In Passing — Kalum Ko", "lyft": "Lyft — Kalum Ko", "merc": "Mercedes-Benz — Kalum Ko", "77": "77 and 1 — Kalum Ko", "stills": "Stills — Kalum Ko", "motion": "Motion — Kalum Ko", "information": "Information — Kalum Ko"};
 const ROOT=new URL("./",location.href).pathname,KEY=Object.fromEntries(Object.entries(SL).map(([k,v])=>[v,k]));
@@ -206,7 +227,7 @@ for(const[on,off]of[["mouseover","mouseout"],["focusin","focusout"]]){
 addEventListener("nav",hide);
 let filter="All";
 const listing=(ids,h)=>`<div class="filters">${["All","Personal","Commercial"].map(f=>`<button data-f="${f}" aria-pressed="${f===filter}">${f}</button>`).join("")}</div>`+blocks(ids.filter(i=>filter==="All"||(P[i].tag==="Personal")===(filter==="Personal")));
-app.onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;app.innerHTML=listing(D[cur().slice(1)]||D.home,cur().slice(1));scrollTo(0,0)};
+app.onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;app.innerHTML=listing(D[cur().slice(1)]||D.home,cur().slice(1));scrollTo(0,0);enter()};
 let open="";
 function nav(h){
  const menu=(key,label,a,b)=>{const l=x=>x.map(i=>`<a href="#${i}" class="${i===h?"on":""}">${P[i].t}</a>`).join("");
@@ -245,7 +266,22 @@ addEventListener("nav",()=>drop());
 function mark(){const h=cur().slice(1),sec=h==="information"?h:open;$("mbar").querySelectorAll("[data-s]").forEach(a=>a.classList.toggle("on",a.dataset.s===sec))}
 $("mbar").onclick=e=>{const a=e.target.closest("a");if(a&&a.dataset.go===(cur().slice(1)||"home"))route()};
 addEventListener("scroll",mbar,{passive:true});addEventListener("resize",mbar);
-addEventListener("nav",route);addEventListener("nav",()=>{mark();mbar()});route();mark();
+const box=$("box");let set=[],at=0,sx=null,swiped=false;
+function view(n){at=(n+set.length)%set.length;const old=box.querySelector("img");if(old)old.remove();const i=new Image();i.alt=set[at].alt;i.draggable=false;i.src=set[at].getAttribute("src");box.appendChild(i);box.querySelector(".n").textContent=(at+1)+" / "+set.length;box.querySelectorAll(".pv,.nx").forEach(b=>b.hidden=set.length<2)}
+function openBox(ph){set=[...app.querySelectorAll(".shots .ph img")];const n=set.indexOf(ph.querySelector("img"));if(n<0)return;view(n);box.showModal();document.documentElement.style.overflow="hidden"}
+box.addEventListener("close",()=>document.documentElement.style.overflow="");
+app.addEventListener("click",e=>{const ph=e.target.closest(".shots .ph");if(ph)openBox(ph)});
+app.addEventListener("keydown",e=>{const ph=e.target.closest(".shots .ph");if(ph&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openBox(ph)}});
+box.addEventListener("click",e=>{if(swiped){swiped=false;return}if(e.target.closest(".pv"))view(at-1);else if(e.target.closest(".nx")||e.target.tagName==="IMG")view(at+1);else box.close()});
+box.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")view(at-1);if(e.key==="ArrowRight")view(at+1)});
+box.addEventListener("pointerdown",e=>{sx=e.clientX;swiped=false});
+box.addEventListener("pointerup",e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40&&set.length>1){swiped=true;view(at+(d<0?1:-1))}});
+function zoomable(){app.querySelectorAll(".shots .ph").forEach(p=>{p.tabIndex=0;p.setAttribute("role","button");p.setAttribute("aria-label","Enlarge image")})}
+addEventListener("nav",()=>{if(box.open)box.close()});
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function soften(){app.querySelectorAll(".ph img").forEach(i=>{if(i.complete)return;i.style.opacity=0;const done=()=>i.style.opacity="";i.addEventListener("load",done,{once:true});i.addEventListener("error",done,{once:true})})}
+function enter(){if(calm)return;soften();app.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:700,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"})}
+addEventListener("nav",()=>{route();zoomable();enter()});addEventListener("nav",()=>{mark();mbar()});route();zoomable();enter();mark();
 </script>
 </body>
 </html>
