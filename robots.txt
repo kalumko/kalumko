@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kalumko.ca/sitemap.xml
