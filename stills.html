@@ -256,7 +256,9 @@ function nav(h){
   return `<button data-k="${key}" class="${open===key?"on":""}" aria-expanded="${open===key}">${label}<i>▶</i></button><div class="sub ${open===key?"open":""}"><b>Personal</b>${l(a)}<b>Commercial</b>${l(b)}</div>`};
  $("nav").innerHTML=menu("stills","Stills",["close","help"],["tinder","wapo"])+menu("motion","Motion",["about","wip","passing"],["lyft","merc","77"])+`<a href="#information" class="${h==="information"?"on":""}">Information</a>`}
 function moreWork(h){const list=D.motion.includes(h)?D.motion:D.stills,i=list.indexOf(h);
- return `<div class="morework covers"><h4>Up next</h4>${blocks([...list.slice(i+1),...list.slice(0,i)])}</div>`}
+ const last=["merc","passing"];let next=[...list.slice(i+1),...list.slice(0,i)];
+ next=[...next.filter(k=>!last.includes(k)),...last.filter(k=>next.includes(k))];
+ return `<div class="morework covers"><h4>Up next</h4>${blocks(next)}</div>`}
 function route(){
  filter="All";
  const h=cur().slice(1)||"home";
